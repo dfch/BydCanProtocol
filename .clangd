@@ -2,9 +2,11 @@
 # `pio run -e esp32doit-devkit-v1 -t compiledb`) passes Xtensa GCC flags that clang does not know; clangd would
 # report each of them as an error on line 1 of every file. Remove exactly these flags for clangd only (the
 # firmware build by PlatformIO is not affected).
+# Also -Werror for clangd only: the firmware build keeps -Werror, clangd shows clang-only warnings as warnings.
 CompileFlags:
   Remove:
     - -mlongcalls
     - -fno-shrink-wrap
     - -fstrict-volatile-bitfields
     - -fno-tree-switch-conversion
+    - -Werror

@@ -3,3 +3,7 @@
 .vscode/c_cpp_properties.json
 .vscode/launch.json
 .vscode/ipch
+
+# clangd: generated compile database and index
+compile_commands.json
+.cache/
