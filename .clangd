@@ -1,0 +1,10 @@
+# clangd settings (any editor with clangd). The ESP32 build (compile_commands.json from
+# `pio run -e esp32doit-devkit-v1 -t compiledb`) passes Xtensa GCC flags that clang does not know; clangd would
+# report each of them as an error on line 1 of every file. Remove exactly these flags for clangd only (the
+# firmware build by PlatformIO is not affected).
+CompileFlags:
+  Remove:
+    - -mlongcalls
+    - -fno-shrink-wrap
+    - -fstrict-volatile-bitfields
+    - -fno-tree-switch-conversion
